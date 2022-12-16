@@ -38,7 +38,28 @@ Please connect the Root Transform to the character's root (most likely the trans
 <img src="https://user-images.githubusercontent.com/3863942/203383693-0f438710-1420-44b2-812e-b3ae6b4c9996.png" alt="image" width="50%">
 <!-- ![image](https://user-images.githubusercontent.com/3863942/203383693-0f438710-1420-44b2-812e-b3ae6b4c9996.png) -->
 
+| Parameter | Description | Example |
+| ------ | ------ | ------ |
+| Root Transform | Unity Transform of the Avatar (not the root joint, but the object transform) | Avatar (transform) |
+| Pelvis | First Joint of the Avatar (usually the pelvis) | pelvis (transform) |
+| Use Skeleton Visualization | Display or hide the intermediate skeleton during the simulation | On / Off |
+| Game Joint Prefab | Prefab used to display the intermediate skeleton. Not required if the intermediate skeleton is not displayed. | singleBone |
+| Configurations File Path | Path to the retargeting configuration | configurations/avatar.mos |
+| Use Remote Co-Simulation | Toggle to select whether to use an internal or remote co-simulator | On / Off |
+| Allow Remote Co-Simulation Access | Toggle to select, whether external components (e.g. the behavior model) can access the internal co-simulator | On / Off |
 
+## Setting up Scene Objects
+The MOSIM framework simulates humanoid avatars in a virtual environment. Hence, on the one hand, the Avatar has to be configured (see above). On the other hand, the scene has to be annotated in order for MMUs to interact with it. For this purpose, please add the MMI Scene Object Mono Behavior to every object, which should be visible in the MOSIM framework. 
+Not all object and all geometry is transferred to the MOSIM Environment, only the ones annotated as MSceneObjects will be considered. In addition, all of these objects must be located in the hierarchy as a (sub-) child of root game object (see above) of MOSIM. It does not need to be a direct child, but inside the hierarchy, it needs to be a descendent (e.g. child of a child of the root object). 
+
+To make a Unity game object an MSceneObject, please either add the MSceneObject Monobehavior to the game object or utilize the UI, by selecting MMI -> Add MMISceneObjects on the object (see below). 
+
+<img src="https://user-images.githubusercontent.com/3863942/208108298-ab6c534a-79da-4b02-9be7-b99a536b99b6.png" width="50%" />
+<!-- ![image](https://user-images.githubusercontent.com/3863942/208108298-ab6c534a-79da-4b02-9be7-b99a536b99b6.png) -->
+
+Afterwards, all required game objects should have a MMI Scene Object component attached: 
+<img src="https://user-images.githubusercontent.com/3863942/208108454-2f7952b7-ed86-4871-955a-58f92543bad9.png" width="50%" />
+<!-- ![image](https://user-images.githubusercontent.com/3863942/208108454-2f7952b7-ed86-4871-955a-58f92543bad9.png) -->
 
 
 
